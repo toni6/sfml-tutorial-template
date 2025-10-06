@@ -1,5 +1,43 @@
 cmake_minimum_required(VERSION 3.28)
-project(CMakeSFMLProject LANGUAGES CXX)
+project(SFML-Tutorial LANGUAGES CXX)
+
+# Set C++ standard
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Export compile commands for editors/tools
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Add compiler warnings
+if(MSVC)
+    add_compile_options(/W4)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    add_compile_options(
+        -Wall -Wextra -Wpedantic
+        -Wmost                      # Clang: enables many useful warnings
+        -Wpessimizing-move
+        -Wredundant-move
+        -Wmove
+        -Wrange-loop-analysis       # Warn about inefficient range-for loops
+        -Wsuggest-override
+        -Wnon-virtual-dtor
+        -Wold-style-cast
+        -Wunused
+        -Woverloaded-virtual
+    )
+else()  # GCC
+    add_compile_options(
+        -Wall -Wextra -Wpedantic
+        -Wpessimizing-move
+        -Wredundant-move
+        -Wsuggest-override
+        -Wnon-virtual-dtor
+        -Wold-style-cast
+        -Wunused
+        -Woverloaded-virtual
+    )
+endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
@@ -13,5 +51,4 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(main src/main.cpp)
-target_compile_features(main PRIVATE cxx_std_17)
 target_link_libraries(main PRIVATE SFML::Graphics)

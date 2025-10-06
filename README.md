@@ -1,4 +1,4 @@
-# CMake SFML Project Template
+# CMake SFML Project Template (Arch Linux, CMake with Ninja, Clang and Zed Debug Config)
 
 This repository template should allow for a fast and hassle-free kick start of your next SFML project using CMake.
 Thanks to [GitHub's nature of templates](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), you can fork this repository without inheriting its Git history.
@@ -33,6 +33,20 @@ The template starts out very basic, but might receive additional features over t
        libegl1-mesa-dev \
        libfreetype-dev
    ```
+
+   For Arch Linux:
+  ```
+  sudo pacman -Syu \
+    libxrandr \
+    libxcursor \
+    libxi \
+    systemd \
+    freetype2 \
+    flac \
+    libvorbis \
+    mesa
+  ```
+
 8. Configure and build your project. Most popular IDEs support CMake projects with very little effort on your part.
 
    - [VS Code](https://code.visualstudio.com) via the [CMake extension](https://code.visualstudio.com/docs/cpp/cmake-linux)
@@ -45,6 +59,12 @@ The template starts out very basic, but might receive additional features over t
 
    ```
    cmake -B build
+   cmake --build build
+   ```
+
+   Ninja:
+   ```
+   cmake -S . -B build -G Ninja
    cmake --build build
    ```
 
